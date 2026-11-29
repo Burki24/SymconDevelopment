@@ -2,10 +2,8 @@
 
 ## Zweige
 
-- `dev` ist der dauerhafte Integrationszweig für laufende Entwicklung.
-- Aufgaben werden in kurzlebigen, eindeutig benannten Feature- oder Fix-Branches umgesetzt.
-- Pull Requests für laufende Entwicklung zielen auf `dev`, sofern die lokale Projektregel nichts ausdrücklich anderes festlegt.
-- Nach dem Merge bleibt `dev` bestehen. Optionen zum automatischen Löschen gelten nur für den Quellbranch des Pull Requests, niemals für `dev`.
+- `dev` ist der dauerhafte Arbeits- und Integrationszweig. Bearbeite jede Aufgabe direkt auf `dev`.
+- `dev` bleibt nach Merges bestehen und ist vom automatischen Löschen ausgenommen.
 - `main` repräsentiert in den üblichen Burki24-Modul-Repositories den stabilen beziehungsweise veröffentlichten Stand.
 - Zusätzliche dauerhafte Versionszweige werden ausschließlich nach der dokumentierten Praxis des jeweiligen Repositories verwendet.
 
@@ -21,7 +19,7 @@ Die Rücksynchronisierung wird nicht durch Neuanlage oder Löschen von `dev` ers
 
 ## Änderungen vorbereiten
 
-1. Prüfe Status, aktuellen Zweig und nicht zugehörige lokale Änderungen.
+1. Prüfe den Git-Status und vorhandene lokale Änderungen. Wechsle vor der Bearbeitung auf `dev`.
 2. Aktualisiere die Arbeitsgrundlage nach dem im Projekt erlaubten Verfahren.
 3. Halte die Änderung eng am Auftrag und vermische keine unabhängigen Aufräumarbeiten.
 4. Führe die betroffenen Tests sowie Style- und Strukturprüfungen aus.
@@ -60,15 +58,9 @@ Lokale Helper-Testkopien dürfen nicht als konkurrierender Stand zum automatisch
 
 ## Commits und Pull Requests
 
-- Commit und Push führt immer der Benutzer selbst über GitHub Desktop aus.
-- Coding-Agenten bereiten Änderungen und deren Prüfung vor, erstellen aber keine Commits und führen keine Pushes aus. Das gilt für Git-Befehle ebenso wie für Tools, APIs und die Benutzeroberfläche. Eine Freigabe für Commit oder Push wird nicht angefragt.
-- Nach Änderungen liefert der Coding-Agent ausschließlich die Commit-Texte zur manuellen Verwendung in GitHub Desktop: einen passenden Commit-Betreff (Summary) und eine Commit-Erklärung (Description), beide auf Englisch und getrennt kopierbar. Das gilt auch bei deutschsprachiger Unterhaltung oder Dokumentation. Erforderliche Ergebnis- und Prüfberichte bleiben davon unberührt.
-- Die vorgeschlagenen Commit-Texte beschreiben einen thematisch geschlossenen Änderungsumfang. Ihre Bereitstellung berechtigt den Coding-Agenten nicht zur Ausführung von Commit oder Push.
-- Auch reine Dokumentationsänderungen, Prüfberichte und Sammelabnahmen erhalten
-  zwei getrennte kopierbare Textblöcke für Summary und Description. Wenn der
-  Benutzer einzelne Test-PRs ablehnt oder erst später committen/pushen möchte,
-  wird der gemeinsame Änderungsumfang beschrieben; die Texte werden trotzdem
-  bereitgestellt.
+- Commits sind thematisch geschlossen und verständlich beschrieben.
+- Der Benutzer erstellt seine Commits selbst. Der Agent übergibt für jeden vorbereiteten Commit einen einzeiligen Betreff und eine kurze Erläuterung der Änderung.
+- Stelle Betreff und Erläuterung im Chat in zwei getrennten Reintextblöcken bereit. Überschriften und Hinweise stehen außerhalb der kopierbaren Blöcke. Der Git-Index bleibt bei der Übergabe unberührt.
 - Ein Pull Request erklärt Problem, Lösung, Auswirkungen und Prüfungen.
 - Architekturentscheidungen und notwendige Dokumentationsänderungen gehören in denselben fachlichen Zusammenhang.
 - Fehlgeschlagene oder nicht ausgeführte Prüfungen werden nicht verschwiegen.
