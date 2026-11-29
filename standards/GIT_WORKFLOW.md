@@ -28,6 +28,8 @@ Die Rücksynchronisierung wird nicht durch Neuanlage oder Löschen von `dev` ers
 ## Commits und Pull Requests
 
 - Commits sind thematisch geschlossen und verständlich beschrieben.
+- Der Benutzer erstellt seine Commits selbst. Der Agent übergibt für jeden vorbereiteten Commit einen einzeiligen Betreff und eine kurze Erläuterung der Änderung.
+- Stelle Betreff und Erläuterung im Chat in zwei getrennten Reintextblöcken bereit. Überschriften und Hinweise stehen außerhalb der kopierbaren Blöcke. Der Git-Index bleibt bei der Übergabe unberührt.
 - Ein Pull Request erklärt Problem, Lösung, Auswirkungen und Prüfungen.
 - Architekturentscheidungen und notwendige Dokumentationsänderungen gehören in denselben fachlichen Zusammenhang.
 - Fehlgeschlagene oder nicht ausgeführte Prüfungen werden nicht verschwiegen.

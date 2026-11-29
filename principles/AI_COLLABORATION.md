@@ -33,4 +33,6 @@ Die Reihenfolge ist kein Auftrag, jede Datei vollständig zu laden. Kontext wird
 
 Ein Agent meldet konkret, welche Prüfungen erfolgreich waren, fehlgeschlagen sind oder nicht ausgeführt werden konnten. Ein grüner Einzelcheck wird nicht als Beweis für ungeprüftes Verhalten dargestellt.
 
-Commit, Push, Merge, Tag, Release, Deployment und Änderungen an Live-Systemen erfolgen nur auf ausdrücklichen Auftrag.
+Der Benutzer erstellt seine Commits selbst. Der Agent liefert den Betreff und die Erläuterung nach dem [Git-Workflow](../standards/GIT_WORKFLOW.md).
+
+Push, Merge, Tag, Release, Deployment und Änderungen an Live-Systemen erfolgen nur auf ausdrücklichen Auftrag.

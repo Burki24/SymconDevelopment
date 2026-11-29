@@ -71,7 +71,8 @@ Melde zum Abschluss, welche Prüfungen tatsächlich ausgeführt wurden und welch
 - Bearbeite jede Aufgabe in `SymconDevelopment` und in allen angebundenen Projekten direkt auf `dev`. Halte Änderungen thematisch geschlossen.
 - Release-Pull-Requests gehen von `dev` an den stabilen Zweig.
 - `dev` bleibt dauerhaft bestehen und ist vom automatischen Löschen ausgenommen.
-- Committe, pushe, merge oder veröffentliche nur auf ausdrücklichen Auftrag.
+- Der Benutzer erstellt seine Commits selbst. Gib ihm für commitfertige Änderungen den Betreff und die Erläuterung hier im Chat als zwei getrennte Reintextblöcke zum Kopieren.
+- Pushe, merge oder veröffentliche nur auf ausdrücklichen Auftrag.
 
 Siehe [`standards/GIT_WORKFLOW.md`](standards/GIT_WORKFLOW.md).
 
