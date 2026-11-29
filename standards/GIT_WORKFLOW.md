@@ -25,6 +25,37 @@ Die Rücksynchronisierung wird nicht durch Neuanlage oder Löschen von `dev` ers
 4. Führe die betroffenen Tests sowie Style- und Strukturprüfungen aus.
 5. Prüfe den vollständigen Diff auf versehentliche Änderungen, Secrets und generierte Dateien.
 
+### Automatisch verteilte Helper vor dem Modul-Commit
+
+Lokale Helper-Testkopien dürfen nicht als konkurrierender Stand zum automatischen Helper-Sync im Arbeitsbaum verbleiben. Vor einem erforderlichen Pull gilt der verbindliche Ablauf unter [`HELPER_USAGE.md`](HELPER_USAGE.md#lokale-testbundles-und-automatische-verteilung): sichern, mit dem eingehenden Paket vergleichen, nur belegte redundante Teständerungen entfernen und alle übrigen Änderungen erhalten. Der Benutzer pullt den regulären Helper-Stand über GitHub Desktop, bevor er die darauf aufbauenden Moduländerungen committet und pusht. Ein pauschales Stash oder Verwerfen der Moduländerungen ersetzt diesen Abgleich nicht.
+
+### Zeilenenden
+
+- Neue und bearbeitete Textdateien werden standardmäßig mit LF geschrieben.
+  Maßgeblich sind die für den konkreten Pfad wirksamen Repository-Attribute.
+  Eine ausdrücklich vereinbarte CRLF-Ausnahme bleibt erhalten.
+- Repositories legen den Standard in `.gitattributes` fest:
+
+  ```gitattributes
+  * text=auto eol=lf
+  ```
+
+  Vorhandene pfadspezifische Ausnahmen müssen weiterhin greifen. Insbesondere
+  bleiben bytegenau ausgelieferte Fremdartefakte mit `-text` ausgenommen;
+  Binärdateien werden nicht als Text normalisiert.
+- Auch Skripte, Generatoren und Coding-Agenten schreiben Textdateien direkt
+  mit den vereinbarten Zeilenenden. Für Editor-Konfigurationen gilt dieselbe
+  Vorgabe. Sich auf eine spätere Git-Konvertierung zu verlassen, genügt nicht.
+- Vor der Übergabe werden neue und geänderte Dateien auf ihre tatsächlichen
+  Zeilenenden geprüft. Für getrackte Dateien zeigt `git ls-files --eol` Index,
+  Arbeitsbaum und Attribute; neue Dateien sind zusätzlich direkt zu prüfen.
+  Bei LF-Pfaden dürfen keine CRLF- oder gemischten Zeilenenden zurückbleiben.
+  `git diff --check` ergänzt diese Prüfung, ersetzt sie aber nicht.
+- Die Warnung über eine bevorstehende CRLF-/LF-Konvertierung wird durch korrekt
+  geschriebene Dateien behoben. Globale Git-Einstellungen oder Warnungen werden
+  dafür nicht geändert beziehungsweise unterdrückt. Es erfolgt keine pauschale
+  Renormalisierung, kein Staging und kein Überschreiben fremder Änderungen.
+
 ## Commits und Pull Requests
 
 - Commits sind thematisch geschlossen und verständlich beschrieben.
@@ -33,7 +64,7 @@ Die Rücksynchronisierung wird nicht durch Neuanlage oder Löschen von `dev` ers
 - Ein Pull Request erklärt Problem, Lösung, Auswirkungen und Prüfungen.
 - Architekturentscheidungen und notwendige Dokumentationsänderungen gehören in denselben fachlichen Zusammenhang.
 - Fehlgeschlagene oder nicht ausgeführte Prüfungen werden nicht verschwiegen.
-- Merge, Push, Tagging, Release und Veröffentlichung erfolgen nur mit entsprechender Berechtigung und ausdrücklichem Auftrag.
+- Merge, Tagging, Release und Veröffentlichung erfolgen nur mit entsprechender Berechtigung und ausdrücklichem Auftrag. Commit und Push verbleiben immer beim Benutzer über GitHub Desktop.
 
 ## Konflikte und Abweichungen
 
