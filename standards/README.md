@@ -14,6 +14,17 @@ Diese Dokumente übersetzen die Engineering-Prinzipien in konkrete gemeinsame Re
 - [`README_CONTENT.md`](README_CONTENT.md): Benutzer-READMEs ohne Fehlerdiagnose und Entwicklungshinweise
 - [`CHANGELOG.md`](CHANGELOG.md): sichtbare Änderungen, Format und Versionszuordnung
 
+## Oberflächen und visuelle Dokumentation
+
+Für Symcon gelten diese Regeln zusammen mit den Modulstandards. Home Assistant
+und Standalone übernehmen die gemeinsamen Teile über ihre lokalen Arbeitsregeln.
+Siehe [ADR 0009](../adr/0009-ui-review-and-assets.md).
+
+- [Gestaltung](UI_DESIGN.md) für Bedienabläufe, Farben und Plattformgrenzen
+- [Qualitätsprüfung](UI_QUALITY.md) mit Impeccable und praktischen Nachweisen
+- [Symbole](ICONS.md) mit Supericons, Lizenznachweis und SVG-Prüfung
+- [Visuelle Dokumentation](VISUAL_DOCUMENTATION.md) mit Mermaid und Diagram Builder
+
 ## Qualität und Zusammenarbeit
 
 - [`TESTING.md`](TESTING.md): Testziele, Ablage und Nachweise

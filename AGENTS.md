@@ -54,6 +54,16 @@ Bestehendes Verhalten und vorhandene Konventionen haben Vorrang vor Vermutungen.
 - Prüfe trotz aktueller Dokumentation immer die vom Zielprojekt unterstützte Symcon-Version und vorhandene Kompatibilitätsanforderungen.
 - Lege keine lokalen Kopien der vollständigen Symcon-Dokumentation in diesem oder in einzelnen Projekt-Repositories an. Die Leserichtung ist unter [`references/symcon/README.md`](references/symcon/README.md) zusammengefasst.
 
+### Oberflächen und visuelle Dokumentation
+
+- Bei Oberflächenänderungen [Gestaltung](standards/UI_DESIGN.md) und
+  [Prüfung mit Impeccable](standards/UI_QUALITY.md) anwenden.
+- Bei Symbolen [Supericons und SVG](standards/ICONS.md) beachten, bei
+  Ablaufgrafiken [Diagram Builder und Mermaid](standards/VISUAL_DOCUMENTATION.md).
+- Die Prüfkriterien gelten auch ohne Plugins. Externe Dienste erhalten nur
+  generische oder synthetische Beispiele. Bildschirmaufnahmen und bildbasierte
+  Steuerung erfordern vorherige ausdrückliche Zustimmung für die aktuelle Aufgabe.
+
 ## 3. Umsetzung
 
 - Ändere nur, was für die konkrete Aufgabe erforderlich ist.
