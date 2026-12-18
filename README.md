@@ -17,6 +17,7 @@ Die Basis ist von guten Ideen aus SAEF inspiriert, bleibt aber auf die bestehend
 - Vorhandene Funktionen aus `Symcon_ModuleHelper` werden bevorzugt.
 - Lokale Duplikate zentraler Helper sind nicht erlaubt.
 - CI basiert auf `Symcon_ModuleCI` v1.0.0 und umfasst StylePHP, php-cs-fixer und `validate_structure`.
+- Für Projekte mit npm-, pnpm- oder Yarn-Abhängigkeiten ist die [Sicherheitsprüfung](standards/DEPENDENCY_SECURITY.md) auch für Build- und Testpakete verbindlich.
 - Vor Änderungen werden die vorhandene Architektur, die Projektregeln und vergleichbare Implementierungen gelesen.
 - Alle Aufgaben werden direkt auf dem dauerhaften Entwicklungszweig `dev` bearbeitet.
 
@@ -57,6 +58,11 @@ workspace/
 Damit ist der relative Verweis `../SymconDevelopment/AGENTS.md` stabil. Falls Repositories anders angeordnet sind, muss der Pfad in der Projektdatei angepasst werden. Die zentrale Datei wird nicht in Zielprojekte kopiert; so entstehen keine auseinanderlaufenden Regelduplikate.
 
 Bestehende Repositories werden erst nach einer separaten, projektspezifischen Prüfung angebunden. Dieses Repository verändert sie nicht automatisch.
+
+Bei Home Assistant, Standalone und eigenständigen JavaScript-Projekten
+verweist die lokale `AGENTS.md` direkt auf die
+[Sicherheitsprüfung der Abhängigkeiten](standards/DEPENDENCY_SECURITY.md).
+Die projektspezifischen Plattform- und Testvorgaben bleiben erhalten.
 
 ## Geltungsreihenfolge
 

@@ -30,6 +30,7 @@ Siehe [ADR 0009](../adr/0009-ui-review-and-assets.md).
 - [`TESTING.md`](TESTING.md): Testziele, Ablage und Nachweise
 - [`DEBUG_OUTPUT.md`](DEBUG_OUTPUT.md): verständliche deutsche Debug-Ausgaben mit Vorgangsbezug und Schnittstellenergebnissen
 - [`CI.md`](CI.md): gemeinsame CI-Basis
+- [Sicherheitsprüfung der Abhängigkeiten](DEPENDENCY_SECURITY.md) für npm, pnpm und Yarn
 - [`GIT_WORKFLOW.md`](GIT_WORKFLOW.md): Branches, Pull Requests und Releases
 - [`PRIVATE_DATA.md`](PRIVATE_DATA.md): Geheimnisse und installationsbezogene Daten
 - [`SYMCON_ACCESS.md`](SYMCON_ACCESS.md): Rollen und erlaubter Umfang bei Entwicklungs- und Produktivzugriffen

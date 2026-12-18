@@ -56,6 +56,7 @@ Optionale Dateien werden nur mit konkretem Zweck angelegt. Maßgeblich bleiben [
 5. Ergänze das Konfigurationsformular und native Variablendarstellungen nach den zentralen Standards.
 6. Binde nur tatsächlich benötigte Dateien aus `Symcon_ModuleHelper` über den vorgesehenen Consumer-Prozess ein.
 7. Ergänze Tests, Benutzer-READMEs, Changelog, Projektkontext und CI. Diagnose- und Entwicklungshinweise gehören in die interne Dokumentation.
+8. Bei npm, pnpm oder Yarn die eigenständigen Lockfiles erfassen, den lokalen Prüfbefehl dokumentieren und das [Abhängigkeitsaudit](../standards/DEPENDENCY_SECURITY.md) in Tests und automatische Versionierung einbinden.
 
 ## 5. Mindestnachweise
 
@@ -63,6 +64,7 @@ Optionale Dateien werden nur mit konkretem Zweck angelegt. Maßgeblich bleiben [
 - `validate_structure`, StylePHP und php-cs-fixer sind erfolgreich.
 - Tests decken frische Konfiguration, wiederholtes `ApplyChanges()`, Actions sowie wichtige Fehlerfälle ab.
 - Die vorgesehene PHP-8.5-/Symcon-9-Matrix ist über `Symcon_ModuleCI` v1.0.0 grün.
+- Für jedes relevante Lockfile sind das Audit einschließlich der Entwicklungsabhängigkeiten und das Abbruchverhalten nachgewiesen.
 - Ein erforderlicher Praxistest unter IP-Symcon ist dokumentiert.
 - Benutzer-READMEs beschreiben Voraussetzungen, Konfiguration, Variablen und sichtbares Verhalten nach [`standards/README_CONTENT.md`](../standards/README_CONTENT.md).
 - Sichtbare Änderungen stehen im Changelog nach [`standards/CHANGELOG.md`](../standards/CHANGELOG.md).
@@ -73,5 +75,6 @@ Optionale Dateien werden nur mit konkretem Zweck angelegt. Maßgeblich bleiben [
 - Keine lokalen Duplikate zentraler Helper vorhanden.
 - Öffentliche Verträge und Migrationsfolgen geprüft.
 - Branch- und Releaseablauf folgt [`standards/GIT_WORKFLOW.md`](../standards/GIT_WORKFLOW.md).
+- Bei npm, pnpm oder Yarn ist der freizugebende Stand erneut erfolgreich geprüft.
 - Relevante Architekturentscheidungen sind als ADR dokumentiert.
 - Release-Einträge im Changelog stimmen mit freigegebener Version, Veröffentlichungsdatum und sichtbarem Änderungsumfang überein.

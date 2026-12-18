@@ -15,6 +15,7 @@ ADRs dokumentieren Entscheidungen, die langfristig Architektur, Kompatibilität,
 | [`0007`](0007-user-readmes-and-changelog.md) | Angenommen | Benutzer-READMEs und Versionshistorie trennen |
 | [`0008`](0008-human-readable-debug-output.md) | Angenommen | einheitliche deutsche Debug-Ausgaben mit Ablauf- und Ergebnisbezug verwenden |
 | [`0009`](0009-ui-review-and-assets.md) | Angenommen | Gemeinsame UI-Prüfung und lokale Grafikressourcen für drei Plattformen |
+| [`0010`](0010-dependency-security.md) | Angenommen | JavaScript-Abhängigkeiten einschließlich Entwicklungswerkzeugen verbindlich prüfen |
 
 ## Benennung
 

@@ -10,12 +10,21 @@ Die CI muss mindestens die im Projekt konfigurierten Varianten dieser Prüfungen
 - php-cs-fixer im Prüfmodus
 - `validate_structure`
 - vorhandene Tests unter `tests`
+- [verbindliches Abhängigkeitsaudit](DEPENDENCY_SECURITY.md) bei npm, pnpm oder Yarn
 
 Versions-, PHP- oder Symcon-Matrizen werden aus dem jeweiligen Repository und der freigegebenen ModuleCI-Konfiguration übernommen; sie werden nicht in diesem allgemeinen Standard erfunden.
 
+## Sicherheitsprüfung der Abhängigkeiten
+
+Führe bei npm nach `npm ci` den Schritt `npm run audit:dependencies` aus.
+Prüfe für jedes eigenständige Lockfile, dass ein fehlgeschlagenes Audit
+die CI und die automatische Versionierung blockiert. Vor einer Veröffentlichung
+ist der freizugebende Stand erneut zu prüfen. Für unabhängige Workflows und
+gemeinsame Jobs gilt die [Einbindung in die CI](DEPENDENCY_SECURITY.md#einbindung-in-die-ci).
+
 ## Änderungsregeln
 
-- Lies bestehende Workflows und `composer.json`, bevor du CI änderst.
+- Lies bestehende Workflows, Paketmanifeste und Lockfiles, bevor du CI änderst.
 - Aktualisiere keine Actions, Abhängigkeiten oder Matrizen beiläufig zusammen mit einer fachlichen Änderung.
 - Halte lokale Prüfkommandos und CI-Verhalten möglichst deckungsgleich.
 - Entferne keine Prüfung, um einen Pull Request grün zu machen. Kläre Ursache und Zuständigkeit.
