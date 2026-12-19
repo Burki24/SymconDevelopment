@@ -83,7 +83,12 @@ Nutze zuerst die vom Zielrepository dokumentierten Befehle und Konfigurationen. 
 - StylePHP;
 - php-cs-fixer im Prüfmodus;
 - `validate_structure`;
+- [Sicherheitsprüfung der Abhängigkeiten](standards/DEPENDENCY_SECURITY.md) für jedes eigenständige npm-, pnpm- oder Yarn-Projekt, auch bei reinen Testabhängigkeiten;
 - weitere projektbezogene Prüfungen aus CI oder `composer.json`.
+
+Führe bei npm `npm run audit:dependencies` mit Entwicklungsabhängigkeiten aus.
+Befunde ab `moderate` und technische Audit-Fehler blockieren die Freigabe.
+Melde die Ergebnisse je Lockfile und kennzeichne fehlende Prüfungen ausdrücklich.
 
 Bei jedem Modul mit Kachel-/IPSView-Ausgabe muss die Mausrad- und Scrollbedienung nach [`standards/TESTING.md`](standards/TESTING.md#mausrad-und-scrollbedienung-von-visualisierungen) ausdrücklich geprüft werden. Festgestellte Bedienfehler gehören zur Korrektur, bevor die betroffene Ausgabe als fertig gemeldet wird; ein fehlender Praxisnachweis wird sichtbar als offen dokumentiert. Gemeinsame Lösungen gehören in `Symcon_ModuleHelper`.
 

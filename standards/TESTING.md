@@ -12,6 +12,17 @@ Alle Tests liegen unter `tests`; `.tests` wird nicht verwendet. Tests sichern be
 4. Nutze vorhandene Fixtures, Stubs und Hilfen; dupliziere keine Test-Helper.
 5. Führe zunächst den betroffenen Test und anschließend die passende Gesamtsuite aus.
 
+## Lokale Sicherheitsprüfung
+
+Bei npm-Projekten im jeweiligen Lockfile-Verzeichnis nach der dokumentierten
+Installation `npm run audit:dependencies` ausführen. Für pnpm oder Yarn den
+gleichwertigen Projektbefehl verwenden. Es gelten dieselben
+[Prüfregeln](DEPENDENCY_SECURITY.md) wie in der CI.
+
+Bei Einführung oder Änderung der Prüfung zusätzlich mit synthetischen
+Befunden nachweisen, dass `low` sichtbar bleibt, `moderate` den Lauf stoppt
+und ein technischer Fehler keine Freigabe zulässt.
+
 ## Abdeckungsschwerpunkte
 
 - Konfiguration und wiederholte `ApplyChanges`-Ausführung
@@ -81,3 +92,7 @@ Ist der gemeldete Fehler noch nicht reproduzierbar, den erfolgreich geprüften P
 ## Nachweis
 
 Ein Abschlussbericht nennt die wirklich ausgeführten Prüfungen mit Ergebnis. Nicht verfügbare Laufzeitabhängigkeiten oder ausgelassene Tests werden ausdrücklich benannt. Style- und Strukturchecks ersetzen keine Tests des geänderten Verhaltens.
+
+Für jedes geprüfte Lockfile Pfad, Prüfstand, Paketmanager-Version, Befehl,
+Exitcode und Befunde nach Schweregrad angeben. Technische Fehler, ausgelassene
+Abhängigkeiten und verbleibende Prüfgrenzen gesondert ausweisen.
