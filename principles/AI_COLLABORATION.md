@@ -33,6 +33,6 @@ Die Reihenfolge ist kein Auftrag, jede Datei vollständig zu laden. Kontext wird
 
 Ein Agent meldet konkret, welche Prüfungen erfolgreich waren, fehlgeschlagen sind oder nicht ausgeführt werden konnten. Ein grüner Einzelcheck wird nicht als Beweis für ungeprüftes Verhalten dargestellt.
 
-Der Benutzer erstellt seine Commits selbst. Der Agent liefert den Betreff und die Erläuterung nach dem [Git-Workflow](../standards/GIT_WORKFLOW.md).
+Der Agent trägt für jeden vorbereiteten Commit den englischen Betreff und die englische Erläuterung direkt in GitHub Desktop ein. Die [Regeln für den Commit-Entwurf](../standards/GIT_WORKFLOW.md#commit-entwurf-in-github-desktop) gelten für alle Module. Commit und Push führt ausschließlich der Benutzer aus.
 
-Push, Merge, Tag, Release, Deployment und Änderungen an Live-Systemen erfolgen nur auf ausdrücklichen Auftrag.
+Merge, Tag, Release, Deployment und Änderungen an Live-Systemen erfolgen nur auf ausdrücklichen Auftrag.
