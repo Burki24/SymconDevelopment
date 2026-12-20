@@ -59,12 +59,24 @@ Lokale Helper-Testkopien dürfen nicht als konkurrierender Stand zum automatisch
 ## Commits und Pull Requests
 
 - Commits sind thematisch geschlossen und verständlich beschrieben.
-- Der Benutzer erstellt seine Commits selbst. Der Agent übergibt für jeden vorbereiteten Commit einen einzeiligen Betreff und eine kurze Erläuterung der Änderung.
-- Stelle Betreff und Erläuterung im Chat in zwei getrennten Reintextblöcken bereit. Überschriften und Hinweise stehen außerhalb der kopierbaren Blöcke. Der Git-Index bleibt bei der Übergabe unberührt.
+- Bereite jeden Commit nach den [Regeln für den Commit-Entwurf](#commit-entwurf-in-github-desktop) vor. Commit und Push führt ausschließlich der Benutzer aus.
 - Ein Pull Request erklärt Problem, Lösung, Auswirkungen und Prüfungen.
 - Architekturentscheidungen und notwendige Dokumentationsänderungen gehören in denselben fachlichen Zusammenhang.
 - Fehlgeschlagene oder nicht ausgeführte Prüfungen werden nicht verschwiegen.
 - Merge, Tagging, Release und Veröffentlichung erfolgen nur mit entsprechender Berechtigung und ausdrücklichem Auftrag. Commit und Push verbleiben immer beim Benutzer über GitHub Desktop.
+
+### Commit-Entwurf in GitHub Desktop
+
+Diese Übergabe gilt für jeden vorbereiteten Commit in allen Modulen, auch bei reinen Dokumentationsänderungen, CI-Anpassungen und gemeinsamen Prüfberichten. Sie gilt ebenso, wenn der Benutzer später committet oder auf einzelne Test-PRs verzichtet.
+
+1. Ordne die geprüften Änderungen dem richtigen lokalen Repository und Branch zu. Prüfe beides in GitHub Desktop. Bei mehreren Repositories bearbeitest du jedes einzeln.
+2. Trage unter `Changes` den einzeiligen englischen Commit-Betreff in `Summary` und die kurze englische Erläuterung in `Description` ein. Beschreibe jeweils nur die Änderungen des vorgesehenen Commits.
+3. Bewahre bereits vorhandene Entwürfe. Ersetze abweichende Texte nur auf ausdrücklichen Wunsch. Bei mehreren geplanten Commits im selben Repository belege die Felder für den nächsten Commit und halte weitere Texte getrennt bereit.
+4. Lies beide Felder nach dem Eintragen erneut aus und prüfe die Zuordnung zum Repository. Lass Dateiauswahl, Git-Index und Branch unverändert. Löse weder Commit noch Push aus.
+
+Unter Windows kannst du das lokale Repository mit `github open "<Repository-Pfad>"` in GitHub Desktop öffnen. Nutze Windows UI Automation ohne Bildschirmaufnahme. Die Felder können als `ComboBox` mit den Namen `Commit summary` und `Commit description` erscheinen. Über `ValuePattern` lassen sich beide gezielt lesen und beschreiben. Verwende keine blinden Tastatureingaben.
+
+Ist der Eintrag oder die Prüfung der Felder nicht möglich, nenne den konkreten Grund und liefere die Texte für das betroffene Repository in zwei getrennten kopierbaren Reintextblöcken im Chat. Nach erfolgreicher Übergabe genügt eine kurze Bestätigung, sofern das Zielprojekt keine zusätzliche Textausgabe verlangt.
 
 ## Konflikte und Abweichungen
 
