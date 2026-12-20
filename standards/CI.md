@@ -2,7 +2,11 @@
 
 ## Gemeinsame Basis
 
-Burki24-Symcon-Repositories verwenden `Symcon_ModuleCI` v1.0.0. Neue oder aktualisierte Workflows orientieren sich an einer bereits freigegebenen Burki24-Implementierung und pinnen die vorgesehene Version eindeutig.
+Die gemeinsame Basis bleibt `Symcon_ModuleCI` v1.0.0 gemäß ADR 0004.
+Binde jede Action mit einem freigegebenen Versions-Tag ein. Für `style`
+und `style-fix` ist nach erfolgreichem Test auf `dev` und Veröffentlichung
+der Tag `v1.2.0` vorgesehen. Bis dahin gelten die bisherigen Versionen.
+Andere Actions behalten ihre bisherigen Tags.
 
 Die CI muss mindestens die im Projekt konfigurierten Varianten dieser Prüfungen abdecken:
 
@@ -13,6 +17,23 @@ Die CI muss mindestens die im Projekt konfigurierten Varianten dieser Prüfungen
 - [verbindliches Abhängigkeitsaudit](DEPENDENCY_SECURITY.md) bei npm, pnpm oder Yarn
 
 Versions-, PHP- oder Symcon-Matrizen werden aus dem jeweiligen Repository und der freigegebenen ModuleCI-Konfiguration übernommen; sie werden nicht in diesem allgemeinen Standard erfunden.
+
+## PHP-Mindestversion für Style-Prüfungen
+
+Ab `Symcon_ModuleCI` v1.2.0 verwenden `style` und `style-fix` bei fehlender
+`composer.json` im Projektstamm vorübergehend eine Datei mit der einzigen
+Anforderung `require.php`. Die Option `minimum-php-version` gibt die kleinste
+unterstützte PHP-Version im Format `Major.Minor` an. Für Symcon 9 ist
+`8.5` voreingestellt. Leite den Wert nicht aus der installierten
+Runner-Version ab. Die Testmatrix bleibt unabhängig davon.
+
+- Vorhandene Projektdateien bleiben maßgeblich. Füge allein für diese Prüfung
+  weder eine dauerhafte `composer.json` noch Composer-Pakete hinzu.
+- Entferne nur die selbst erzeugte, unveränderte Datei, auch nach Fehlern
+  und vor der Git-Änderungserkennung in `style-fix`. Schlägt die Bereinigung
+  fehl, muss die Action vor einem automatischen Commit abbrechen.
+- Behalte `symcon/action-style@v3`, die offiziellen StylePHP-Regeln und die
+  JSON-Prüfung bei. Echte Versionswarnungen und Fehler bleiben sichtbar.
 
 ## Sicherheitsprüfung der Abhängigkeiten
 

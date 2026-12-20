@@ -44,7 +44,7 @@ Beschreibe die wichtigsten Komponenten und ihren Datenfluss in wenigen Absätzen
 ## Gemeinsame Abhängigkeiten
 
 - `Symcon_ModuleHelper`: <!-- verwendete Helper und Version -->
-- `Symcon_ModuleCI`: v1.0.0 <!-- begründete Abweichung dokumentieren -->
+- `Symcon_ModuleCI` gemäß `SymconDevelopment/standards/CI.md` <!-- verwendete Tags je Action und begründete Abweichungen dokumentieren -->
 - Weitere Abhängigkeiten: <!-- Name, Version und Zweck -->
 
 ## Projektspezifische Entscheidungen

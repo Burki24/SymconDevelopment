@@ -16,7 +16,7 @@ Die Basis ist von guten Ideen aus SAEF inspiriert, bleibt aber auf die bestehend
 - Jede Modulbibliothek führt sichtbare Änderungen in einer `CHANGELOG.md` nach [`standards/CHANGELOG.md`](standards/CHANGELOG.md); Versionsmetadaten werden nur auf Auftrag erhöht.
 - Vorhandene Funktionen aus `Symcon_ModuleHelper` werden bevorzugt.
 - Lokale Duplikate zentraler Helper sind nicht erlaubt.
-- CI basiert auf `Symcon_ModuleCI` v1.0.0 und umfasst StylePHP, php-cs-fixer und `validate_structure`.
+- CI basiert auf [`Symcon_ModuleCI` mit festgelegten Versionen](standards/CI.md) und umfasst StylePHP, php-cs-fixer und `validate_structure`.
 - Für Projekte mit npm-, pnpm- oder Yarn-Abhängigkeiten ist die [Sicherheitsprüfung](standards/DEPENDENCY_SECURITY.md) auch für Build- und Testpakete verbindlich.
 - Vor Änderungen werden die vorhandene Architektur, die Projektregeln und vergleichbare Implementierungen gelesen.
 - Alle Aufgaben werden direkt auf dem dauerhaften Entwicklungszweig `dev` bearbeitet.

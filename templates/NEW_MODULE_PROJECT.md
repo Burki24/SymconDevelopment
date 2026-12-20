@@ -63,7 +63,7 @@ Optionale Dateien werden nur mit konkretem Zweck angelegt. Maßgeblich bleiben [
 - Metadaten und Formulare sind gültiges JSON.
 - `validate_structure`, StylePHP und php-cs-fixer sind erfolgreich.
 - Tests decken frische Konfiguration, wiederholtes `ApplyChanges()`, Actions sowie wichtige Fehlerfälle ab.
-- Die vorgesehene PHP-8.5-/Symcon-9-Matrix ist über `Symcon_ModuleCI` v1.0.0 grün.
+- Die vorgesehene PHP-8.5-/Symcon-9-Matrix ist mit den [freigegebenen Versionen von `Symcon_ModuleCI`](../standards/CI.md) grün.
 - Für jedes relevante Lockfile sind das Audit einschließlich der Entwicklungsabhängigkeiten und das Abbruchverhalten nachgewiesen.
 - Ein erforderlicher Praxistest unter IP-Symcon ist dokumentiert.
 - Benutzer-READMEs beschreiben Voraussetzungen, Konfiguration, Variablen und sichtbares Verhalten nach [`standards/README_CONTENT.md`](../standards/README_CONTENT.md).
