@@ -3,10 +3,11 @@
 ## Gemeinsame Basis
 
 Die gemeinsame Basis bleibt `Symcon_ModuleCI` v1.0.0 gemäß ADR 0004.
-Binde jede Action mit einem freigegebenen Versions-Tag ein. Für `style`
-und `style-fix` ist nach erfolgreichem Test auf `dev` und Veröffentlichung
-der Tag `v1.2.0` vorgesehen. Bis dahin gelten die bisherigen Versionen.
-Andere Actions behalten ihre bisherigen Tags.
+Binde jede ModuleCI-Action mit einem freigegebenen Versions-Tag ein.
+Der veröffentlichte Tag `v1.2.0` steht für `style`, `style-fix`, `php-tests`,
+`application-metadata` und `library-metadata` zur Verfügung. Beim Ablösen
+von Branch-Verweisen den Tag und den Vertrag der jeweiligen Action prüfen.
+Bestehende Versions-Tags bleiben bis zur gezielten Aktualisierung erhalten.
 
 Die CI muss mindestens die im Projekt konfigurierten Varianten dieser Prüfungen abdecken:
 
@@ -51,6 +52,11 @@ gemeinsame Jobs gilt die [Einbindung in die CI](DEPENDENCY_SECURITY.md#einbindun
 - Entferne keine Prüfung, um einen Pull Request grün zu machen. Kläre Ursache und Zuständigkeit.
 - Behandle Warnungen, fehlende Artefakte und übersprungene Tests sichtbar.
 - Secrets werden weder in Workflow-Dateien noch in Logs oder Beispielen hinterlegt.
+
+Prüfe geänderte Workflows mit [Awesome Maintainer Defense](PLUGINS.md#workflows)
+oder anhand derselben Kriterien von Hand. Bewerte Trigger, Berechtigungen
+und Action-Verweise im jeweiligen Job. Dokumentiere verbleibende Hinweise
+und prüfe das Verhalten mit den lokalen Vertragstests.
 
 ## Abgrenzung
 

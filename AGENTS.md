@@ -77,6 +77,10 @@ Bestehendes Verhalten und vorhandene Konventionen haben Vorrang vor Vermutungen.
 
 ## 4. Qualität und Nachweise
 
+Ziehe bei Änderungen an gemeinsamem Code, Diagrammen oder GitHub Actions die
+[passende Plugin-Prüfung](standards/PLUGINS.md) hinzu. Die Werkzeuge sind
+optional. Belege die Ergebnisse mit den Prüfungen des Zielprojekts.
+
 Nutze zuerst die vom Zielrepository dokumentierten Befehle und Konfigurationen. Mindestens relevant sind:
 
 - betroffene Tests unter `tests`;

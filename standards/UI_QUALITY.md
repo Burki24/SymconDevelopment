@@ -15,6 +15,10 @@
    und breite Ansichten, vergrößerte Schrift, Tastatur, sichtbaren Fokus und
    unterstützte Farbmodi. Kontrolliere, dass Eingaben erhalten bleiben.
 
+Bei Diagrammen mit [Build Web Data Visualization](PLUGINS.md#diagramme)
+Datenwerte, tatsächlich geladene Darstellung und Bedienung getrennt prüfen.
+Ein bestandener HTML-Test allein belegt keine funktionierende Grafik.
+
 ## Prüfmatrix
 
 | Ziel | Praktischer Nachweis |

@@ -28,6 +28,7 @@ Siehe [ADR 0009](../adr/0009-ui-review-and-assets.md).
 ## Qualität und Zusammenarbeit
 
 - [`TESTING.md`](TESTING.md): Testziele, Ablage und Nachweise
+- [Plugins für Regressionen, Diagramme und Workflows](PLUGINS.md) mit Einsatzgrenzen und lokalen Prüfbeispielen
 - [`DEBUG_OUTPUT.md`](DEBUG_OUTPUT.md): verständliche deutsche Debug-Ausgaben mit Vorgangsbezug und Schnittstellenergebnissen
 - [`CI.md`](CI.md): gemeinsame CI-Basis
 - [Sicherheitsprüfung der Abhängigkeiten](DEPENDENCY_SECURITY.md) für npm, pnpm und Yarn

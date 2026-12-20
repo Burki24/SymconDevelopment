@@ -12,6 +12,11 @@ Alle Tests liegen unter `tests`; `.tests` wird nicht verwendet. Tests sichern be
 4. Nutze vorhandene Fixtures, Stubs und Hilfen; dupliziere keine Test-Helper.
 5. Führe zunächst den betroffenen Test und anschließend die passende Gesamtsuite aus.
 
+Bei gemeinsamem Code den Weg von der Quelle bis zum getesteten Paket in
+jedem betroffenen Host nachverfolgen. [Web QA & Release](PLUGINS.md#regressionen)
+hilft bei der Fallauswahl und dem Vergleich von Testläufen. Fehlende Fälle,
+Wiederholungen und offene Plattformprüfungen getrennt ausweisen.
+
 ## Lokale Sicherheitsprüfung
 
 Bei npm-Projekten im jeweiligen Lockfile-Verzeichnis nach der dokumentierten
@@ -74,6 +79,8 @@ Mindestens zu prüfen sind:
 Die bestehenden Mausrad-/Scrollprüfungen bleiben bei betroffenen Formularen und
 Visualisierungen zusätzlich erforderlich. Prüfungen und Benutzerabnahmen einer
 Library gelten nicht automatisch für andere Libraries.
+
+<a id="mausrad-und-scrollbedienung-von-visualisierungen"></a>
 
 ## Mausrad- und Scrollbedienung von Visualisierungen
 
