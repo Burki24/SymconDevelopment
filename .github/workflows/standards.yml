@@ -1,0 +1,59 @@
+name: Check development standards
+
+on:
+  pull_request:
+    branches: [dev]
+  push:
+    branches: [dev]
+
+permissions:
+  contents: read
+
+jobs:
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check whitespace in changed lines
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: git diff --check "$BASE" HEAD
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check documentation and local links
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import subprocess
+          from urllib.parse import unquote, urlsplit
+
+          root = Path.cwd()
+          errors = []
+          for name in subprocess.check_output(["git", "ls-files", "*.md"], text=True).splitlines():
+              path = root / name
+              text = path.read_text(encoding="utf-8")
+              if not text.strip():
+                  errors.append(f"{name} is empty")
+              # This template links to files supplied by the consuming library.
+              if name == "templates/REPO_README.md":
+                  continue
+              for link in re.findall(r"\]\(([^)\s]+)\)", text):
+                  url = urlsplit(link)
+                  if url.scheme or url.netloc or not url.path:
+                      continue
+                  target = (path.parent / unquote(url.path)).resolve()
+                  if target.is_relative_to(root) and not target.exists():
+                      errors.append(f"{name} -> {link}")
+          if errors:
+              raise SystemExit("\n".join(errors))
+          print("Local Markdown link targets verified.")
+          PY

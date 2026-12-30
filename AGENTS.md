@@ -104,13 +104,13 @@ Melde zum Abschluss, welche Prüfungen tatsächlich ausgeführt wurden und welch
 
 - Arbeite in einem zur Aufgabe passenden Branch und bereite thematisch geschlossene Änderungen vor.
 - Lokale Helper-Teststände dürfen den Pull automatisch verteilter Helper nicht blockieren. Vor der Übergabe sind sie nach [`standards/HELPER_USAGE.md`](standards/HELPER_USAGE.md#lokale-testbundles-und-automatische-verteilung) zu sichern, mit der verteilten Version abzugleichen und gezielt zu bereinigen; fachliche Moduländerungen und fremde Arbeit bleiben erhalten.
-- Commit und Push führt immer der Benutzer selbst über GitHub Desktop aus. Coding-Agenten erstellen keine Commits und führen keine Pushes aus, weder per Git-Befehl noch über Tools, APIs oder die Benutzeroberfläche. Sie fragen auch nicht nach einer Freigabe dafür.
-- Trage für jeden vorbereiteten Commit in jedem Modul den englischen Betreff direkt in `Summary` und die englische Erläuterung in `Description` von GitHub Desktop ein. Das gilt auch für Dokumentation, CI und gemeinsame Prüfberichte sowie bei aufgeschobenem Commit oder Push.
-- Prüfe je Repository den Branch und beide Einträge. Bewahre vorhandene Entwürfe und die Dateiauswahl. Befolge für die [Übergabe in GitHub Desktop](standards/GIT_WORKFLOW.md#commit-entwurf-in-github-desktop) auch das dort beschriebene Vorgehen bei technischen Einschränkungen.
+- Für die vom Eigentümer unter `C:\git\AGENTS.md` freigegebenen aktiven Burki24-Projekte gilt der [verbindliche PR-Ablauf](standards/GIT_WORKFLOW.md#verbindlicher-pr-ablauf). Er ersetzt ältere Vorgaben zur direkten Arbeit auf dem Integrationsbranch und zur manuellen Übergabe. Maßgeblich sind der dort benannte Kontoumfang und die Projektliste. IPSView Assistant, Zigbee2MQTT, JSLive und IPS_Informations bleiben ausgenommen.
+- Erstelle vom aktuellen Entwicklungsstand je Aufgabe einen kurzlebigen Branch. Committe und pushe nur geprüfte eigene Änderungen und erstelle einen PR auf die zugehörige Entwicklungslinie. Übernimm den eigenen PR nach grünen Pflichtprüfungen, prüfe Bot-Änderungen und Abschluss-CI und entferne nur den eigenen temporären Branch. Die dauerhaften Zielbranches bleiben erhalten.
+- Außerhalb dieser Freigabe gilt die [manuelle Übergabe](standards/GIT_WORKFLOW.md#commit-entwurf-in-github-desktop) nach den jeweiligen Projektregeln.
 - Speichere neue und bearbeitete Textdateien mit den in `.gitattributes` vorgegebenen Zeilenenden; Standard ist LF. Prüfe dies vor der Übergabe nach [`standards/GIT_WORKFLOW.md`](standards/GIT_WORKFLOW.md#zeilenenden). Unverändert zu liefernde Fremdartefakte und ausdrücklich vereinbarte Ausnahmen bleiben erhalten.
 - Pull Requests für laufende Entwicklung zielen auf den dauerhaften Zweig `dev`, sofern das Projekt nichts Abweichendes festlegt.
 - `dev` bleibt nach dem Merge bestehen und wird nicht als kurzlebiger Feature-Branch behandelt oder automatisch gelöscht.
-- Merge und Veröffentlichung erfolgen nur auf ausdrücklichen Auftrag; Commit und Push verbleiben immer beim Benutzer über GitHub Desktop.
+- Freigaben nach `main` oder `master`, Tags, Releases, Veröffentlichungen und Helper-Verteilungen benötigen einen gesonderten Auftrag.
 
 Siehe [`standards/GIT_WORKFLOW.md`](standards/GIT_WORKFLOW.md).
 
