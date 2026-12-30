@@ -33,6 +33,6 @@ Die Reihenfolge ist kein Auftrag, jede Datei vollständig zu laden. Kontext wird
 
 Ein Agent meldet konkret, welche Prüfungen erfolgreich waren, fehlgeschlagen sind oder nicht ausgeführt werden konnten. Ein grüner Einzelcheck wird nicht als Beweis für ungeprüftes Verhalten dargestellt.
 
-Der Agent trägt für jeden vorbereiteten Commit den englischen Betreff und die englische Erläuterung direkt in GitHub Desktop ein. Die [Regeln für den Commit-Entwurf](../standards/GIT_WORKFLOW.md#commit-entwurf-in-github-desktop) gelten für alle Module. Commit und Push führt ausschließlich der Benutzer aus.
+Für die ausdrücklich freigegebenen aktiven Symcon-Projekte gilt der [PR-Ablauf](../standards/GIT_WORKFLOW.md#verbindlicher-pr-ablauf) bis zum geprüften Merge auf die Entwicklungslinie. Für andere Projekte bleibt die [manuelle Übergabe](../standards/GIT_WORKFLOW.md#commit-entwurf-in-github-desktop) gemäß den Projektregeln bestehen.
 
-Merge, Tag, Release, Deployment und Änderungen an Live-Systemen erfolgen nur auf ausdrücklichen Auftrag.
+Freigaben auf stabile Branches, Tags, Releases, Deployments und Änderungen an Live-Systemen erfordern einen gesonderten Auftrag.

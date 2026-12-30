@@ -2,10 +2,22 @@
 
 ## Zweige
 
-- `dev` ist der dauerhafte Arbeits- und Integrationszweig. Bearbeite jede Aufgabe direkt auf `dev`.
+- `dev` ist der dauerhafte Arbeits- und Integrationszweig. Beginne freigegebene Aufgaben auf einem kurzlebigen Branch vom aktuellen Zielstand.
 - `dev` bleibt nach Merges bestehen und ist vom automatischen Löschen ausgenommen.
 - `main` repräsentiert in den üblichen Burki24-Modul-Repositories den stabilen beziehungsweise veröffentlichten Stand.
 - Zusätzliche dauerhafte Versionszweige werden ausschließlich nach der dokumentierten Praxis des jeweiligen Repositories verwendet.
+
+## Verbindlicher PR-Ablauf
+
+Die Freigabe des Eigentümers vom 30.12.2026 gilt für die in `C:\git\AGENTS.md` ausdrücklich aufgeführten aktiven Symcon-Repositories unter `Burki24`. Sie umfasst eigene beauftragte Änderungen bis zum geprüften Merge auf die Entwicklungslinie. Die Freigabe gilt auch bei fehlendem serverseitigem Branchschutz. Ausgenommene Projekte und fremde Pull Requests behalten ihre eigenen Zuständigkeiten.
+
+1. Prüfe Konto, Repository, Remote, Index, Arbeitsbaum und bestehende Worktrees. Ermittle den aktiven Zielbranch. Verwende für OpenCalendar 2.1 / Symcon 9.0 `dev` und für 3.0 / Symcon 9.1 `dev_9.1`. Halte beide Linien getrennt.
+2. Hole den Remote-Stand und erstelle je Aufgabe und Ziel einen eigenen Branch `codex/<aufgabe>` von `origin/<ziel>`. Nutze bei Bedarf einen separaten Worktree. Bewahre fremde Änderungen, vorgemerkte Dateien und GitHub-Desktop-Entwürfe.
+3. Prüfe die Änderung nach den Projektregeln. Kontrolliere vor dem Commit Remote, Branch, Index, Diff, Secrets und Zeilenenden. Committe nur beauftragte Dateien mit englischem Betreff und Text. Pushe ausschließlich den Aufgabenbranch und erstelle den PR auf die geprüfte Entwicklungslinie.
+4. Warte die erforderlichen Style-, Test- und Projektprüfungen ab. Behebe eigene Fehler auf dem Aufgabenbranch. Fehlende, abgebrochene oder unerwartet übersprungene Pflichtprüfungen sind offen. Prüfe nach Änderungen erneut. Kontrolliere Ziel, aktuellen Head-SHA, Diff, CI und offene Einwände unmittelbar vor dem Merge. Übernimm nur den eigenen erfolgreich geprüften PR, ohne Schutzregeln zu umgehen.
+5. Bestätige den Merge auf GitHub. Entferne nur den eigenen unveränderten temporären Branch und den sauberen zugehörigen Worktree. Prüfe automatisch erzeugte Metadaten, Bot-Diff und Abschluss-CI am endgültigen Remote-Stand. Aktualisiere saubere lokale Zielbranches ausschließlich per Fast-Forward. Melde offene Punkte.
+
+Direkte Pushes auf dauerhafte Branches, Force-Pushes und das Löschen dauerhafter Branches sind ausgeschlossen. Bestehende Bot-Rechte sind nur für die vorgesehenen Automatisierungen bestimmt. Für Änderungen an stabilen Branches, Releases, Tags, Helper-Verteilungen und Eingriffe in laufende Systeme ist ein gesonderter Auftrag nötig.
 
 ## Release und Rücksynchronisierung
 
@@ -19,7 +31,7 @@ Die Rücksynchronisierung wird nicht durch Neuanlage oder Löschen von `dev` ers
 
 ## Änderungen vorbereiten
 
-1. Prüfe den Git-Status und vorhandene lokale Änderungen. Wechsle vor der Bearbeitung auf `dev`.
+1. Prüfe den Git-Status und vorhandene lokale Änderungen. Prüfe den vorgesehenen Ausgangs- und Zielbranch.
 2. Aktualisiere die Arbeitsgrundlage nach dem im Projekt erlaubten Verfahren.
 3. Halte die Änderung eng am Auftrag und vermische keine unabhängigen Aufräumarbeiten.
 4. Führe die betroffenen Tests sowie Style- und Strukturprüfungen aus.
@@ -27,7 +39,7 @@ Die Rücksynchronisierung wird nicht durch Neuanlage oder Löschen von `dev` ers
 
 ### Automatisch verteilte Helper vor dem Modul-Commit
 
-Lokale Helper-Testkopien dürfen nicht als konkurrierender Stand zum automatischen Helper-Sync im Arbeitsbaum verbleiben. Vor einem erforderlichen Pull gilt der verbindliche Ablauf unter [`HELPER_USAGE.md`](HELPER_USAGE.md#lokale-testbundles-und-automatische-verteilung): sichern, mit dem eingehenden Paket vergleichen, nur belegte redundante Teständerungen entfernen und alle übrigen Änderungen erhalten. Der Benutzer pullt den regulären Helper-Stand über GitHub Desktop, bevor er die darauf aufbauenden Moduländerungen committet und pusht. Ein pauschales Stash oder Verwerfen der Moduländerungen ersetzt diesen Abgleich nicht.
+Lokale Helper-Testkopien dürfen nicht als konkurrierender Stand zum automatischen Helper-Sync im Arbeitsbaum verbleiben. Vor einem erforderlichen Pull gilt der verbindliche Ablauf unter [`HELPER_USAGE.md`](HELPER_USAGE.md#lokale-testbundles-und-automatische-verteilung): sichern, mit dem eingehenden Paket vergleichen, nur belegte redundante Teständerungen entfernen und alle übrigen Änderungen erhalten. Übernimm den regulären Helper-Stand vor den darauf aufbauenden Moduländerungen gemäß der jeweils geltenden Freigabe. Ein pauschales Stash oder Verwerfen der Moduländerungen ersetzt diesen Abgleich nicht.
 
 ### Zeilenenden
 
@@ -59,15 +71,15 @@ Lokale Helper-Testkopien dürfen nicht als konkurrierender Stand zum automatisch
 ## Commits und Pull Requests
 
 - Commits sind thematisch geschlossen und verständlich beschrieben.
-- Bereite jeden Commit nach den [Regeln für den Commit-Entwurf](#commit-entwurf-in-github-desktop) vor. Commit und Push führt ausschließlich der Benutzer aus.
+- Für freigegebene Arbeiten gilt der [PR-Ablauf](#verbindlicher-pr-ablauf). Sonst gelten die [Regeln für den Commit-Entwurf](#commit-entwurf-in-github-desktop).
 - Ein Pull Request erklärt Problem, Lösung, Auswirkungen und Prüfungen.
 - Architekturentscheidungen und notwendige Dokumentationsänderungen gehören in denselben fachlichen Zusammenhang.
 - Fehlgeschlagene oder nicht ausgeführte Prüfungen werden nicht verschwiegen.
-- Merge, Tagging, Release und Veröffentlichung erfolgen nur mit entsprechender Berechtigung und ausdrücklichem Auftrag. Commit und Push verbleiben immer beim Benutzer über GitHub Desktop.
+- Merge, Tagging, Release und Veröffentlichung erfolgen nur mit entsprechender Berechtigung und ausdrücklichem Auftrag.
 
 ### Commit-Entwurf in GitHub Desktop
 
-Diese Übergabe gilt für jeden vorbereiteten Commit in allen Modulen, auch bei reinen Dokumentationsänderungen, CI-Anpassungen und gemeinsamen Prüfberichten. Sie gilt ebenso, wenn der Benutzer später committet oder auf einzelne Test-PRs verzichtet.
+Diese Übergabe gilt außerhalb der oben beschriebenen Freigabe für jeden vorbereiteten Commit, auch bei reinen Dokumentationsänderungen, CI-Anpassungen und gemeinsamen Prüfberichten. Sie gilt ebenso, wenn der Benutzer später committet oder auf einzelne Test-PRs verzichtet.
 
 1. Ordne die geprüften Änderungen dem richtigen lokalen Repository und Branch zu. Prüfe beides in GitHub Desktop. Bei mehreren Repositories bearbeitest du jedes einzeln.
 2. Trage unter `Changes` den einzeiligen englischen Commit-Betreff in `Summary` und die kurze englische Erläuterung in `Description` ein. Beschreibe jeweils nur die Änderungen des vorgesehenen Commits.

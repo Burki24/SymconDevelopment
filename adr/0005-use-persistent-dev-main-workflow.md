@@ -13,7 +13,7 @@ Die Burki24-Repositories benötigen einen stabilen veröffentlichten Stand und z
 ## Entscheidung
 
 - `main` repräsentiert den stabilen beziehungsweise veröffentlichten Stand.
-- `dev` ist der dauerhafte Arbeits- und Integrationszweig. Alle Aufgaben werden direkt auf `dev` bearbeitet.
+- `dev` ist der dauerhafte Arbeits- und Integrationszweig. Seit dem Eigentümerbeschluss vom 30.12.2026 gelangen freigegebene Aufgaben über kurzlebige Branches und geprüfte Pull Requests in die jeweilige Entwicklungslinie.
 - Ein Release wird über einen Pull Request von `dev` nach `main` vorbereitet und geprüft.
 - Nach dem Merge wird das Ergebnis aus `main`, einschließlich des Merge-Commits, wieder nach `dev` synchronisiert.
 - `dev` bleibt nach Merges bestehen und ist vom automatischen Löschen ausgenommen.
