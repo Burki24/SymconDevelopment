@@ -72,3 +72,18 @@ Der Pull Request beschreibt:
 - ob die Änderung die unterstützte Plattform IP-Symcon 9 / PHP 8.5 berührt.
 
 Die Entscheidung für die gemeinsame CI-Basis steht in [`ADR 0004`](../adr/0004-use-symcon-moduleci.md).
+
+## Visu Toolkit
+
+Libraries mit [Designerprüfungen](TESTING.md#visu-toolkit) verwenden
+`Burki24/Symcon_ModuleCI/php-tests` ab `v1.3.0` nach Freigabe des Tags.
+Verwende denselben festen Tag im PR-Test und in der Prüfung vor dem
+Metadaten-Update. Bei einer Aktualisierung auch vorhandene Strukturprüfungen
+und Entwicklerhinweise abgleichen.
+
+Die Action übergibt `SYMCON_MODULE_CI_ROOT`. Für lokale Tests die passende
+Version von `Symcon_ModuleCI` neben der Library auschecken oder die Variable
+auf deren Stammverzeichnis setzen. Lade aus diesem Verzeichnis
+`php-tests/scripts/VisuToolkitCheck.php` ausschließlich in den Tests.
+Fehlende Prüfungen müssen den Lauf abbrechen. Die installierte Library
+und ihre Helper bleiben unabhängig von der CI.

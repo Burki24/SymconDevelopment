@@ -93,6 +93,35 @@ Abnahme in anderen Libraries. Fortschritt und Praxisabnahme werden jeweils im
 zuständigen Projektkontext festgehalten. Die nachgewiesene Farbzuordnung von
 SymconiCloud Anwesenheit dient als Referenz, nicht als unveränderte Kopiervorlage.
 
+## Visu Toolkit
+
+Neue und geänderte Designer mit den zentralen Gestaltungshelpern verwenden
+`VisuToolkitHelper` und die gemeinsame Gestaltungsquelle. Die Integration
+bleibt für Anwender optional. Bestehende Properties, lokale Farbwerte und
+frühere Quellenzuordnungen bleiben bei Updates erhalten.
+
+- Biete je unterstützter Ausgabe eine Gestaltungsquelle mit eigener Gestaltung,
+  Farben und vollständigem Design an. Eine Auswahl gilt für alle zugeordneten
+  Felder. Bei reinen Kacheln entfallen IPSView-Felder. Bei Vererbung oder
+  einer festen IPSView-Vorgabe sind die unabhängigen Einstellungen gesperrt.
+- Übernimm die Rollen des Toolkits mit ihren technischen Schlüsseln.
+  Nutze lokalisierte Beschriftungen aus den Helpern. Im vollständigen Design
+  hat eine gültige Design-Akzentfarbe Vorrang vor der Rollenfarbe.
+  Fehlende oder ungültige Werte lassen die jeweils verfügbare Rollenfarbe
+  oder den lokalen Wert wirksam. Sperre nur tatsächlich übernommene Felder.
+- Die automatische Textkontrastkorrektur für die Design-Akzentfarbe folgt
+  der Gestaltungsquelle im gleichen Abschnitt und ist standardmäßig aus.
+  Beachte die jeweils wirksame Quelle auch bei vererbtem IPSView-Design.
+- Ohne verfügbare Zentrale und ohne gespeicherten Bezug bleibt der lokale
+  Designer verwendbar. Eine gespeicherte, inzwischen fehlende Quelle muss
+  abwählbar bleiben. Ein Quellenwechsel darf lokale Werte nicht überschreiben.
+- Binde Ausgaben und Aktualisierungen an dieselben aufgelösten Werte.
+  Verwende für neue Farben zuerst vorhandene Rollen und Designparameter.
+  Begründe zusätzliche Farben etwa für Kartenmarker oder fachliche Skalen
+  und dokumentiere die Zuordnung in der Farblegende und der Modulhilfe.
+
+Prüfe jede Ausgabe nach [TESTING.md](TESTING.md#visu-toolkit).
+
 ## Interaktion
 
 - `visible` und `enabled` steuern ausschließlich die Bedienoberfläche; `ApplyChanges()` validiert unabhängig davon alle relevanten Properties.
