@@ -49,6 +49,38 @@ Für betroffene Funktionen werden die Verträge aus [`PHP_STYLE.md`](PHP_STYLE.m
 - Wiederholtes Anwenden der Konfiguration erhält benutzerdefinierte Namen und Symbole. Schreibende Integrationen verändern ausschließlich die ausdrücklich vorgesehenen Zielobjekte und Felder und bewahren sonstige Einstellungen.
 - Versionsabhängige Laufzeitbehauptungen benötigen einen Nachweis für Symcon 9.0 nach [`PHP_STYLE.md`](PHP_STYLE.md). Ein Stub-Test oder ein Nachweis unter einer neueren Version ersetzt diesen Nachweis nicht. Fehlende Nachweise bleiben sichtbar offen und werden nicht als verbindlicher Plattformvertrag übernommen.
 
+## Visu Toolkit
+
+Bei jeder neuen oder geänderten Ausgabe mit den zentralen Gestaltungshelpern
+gelten die [Designerregeln](CONFIGURATION_FORM.md#visu-toolkit). Ergänze den
+regulären Offline-Testlauf der Library für jede betroffene Modulklasse und
+Variante. Nutze synthetische Daten und eine simulierte Visu Zentrale.
+
+1. Übergib die unveränderten erzeugten Formularelemente und die Test-ID an
+   `VisuToolkitCheck::form`. Prüfe reine Kacheln mit `ipsView: false`,
+   vererbte IPSView-Stile mit `inherited: true`. Ein vorab nach Feldnamen
+   indiziertes Formular kann doppelte Felder verdecken.
+2. Prüfe im Modul die lokale Darstellung ohne Toolkit, gespeicherte ältere
+   Zuordnungen, reine Farben und vollständiges Design mit abweichender
+   Akzentfarbe. Prüfe die Kontrastkorrektur aus und ein, Teilantworten,
+   den Ausfall und Wechsel der Quelle und die Rückkehr zu lokalen Werten.
+   Vergleiche die wirksame Ausgabe auch nach einer Aktualisierung.
+   Prüfe eigene und vererbte IPSView-Stile, soweit unterstützt.
+3. Rufe einmal je Library `VisuToolkitCheck::colors(dirname(__DIR__))` aus
+   einem Test unter `tests` auf. Vergleiche bei Abweichungen Pfad, Wert
+   und Anzahl mit `tests/visu-colors.txt`. Erzeuge die Vergleichsliste lokal
+   im Library-Verzeichnis mit
+   `php ../Symcon_ModuleCI/php-tests/scripts/VisuToolkitCheck.php --inventory .`.
+   Übernimm geprüfte Änderungen als UTF-8 ohne BOM im selben PR. Begründe
+   feste Farben und belege das Verhalten mit einem Ausgabetest. Eine CI
+   darf die Vergleichsliste niemals selbst aktualisieren.
+
+Der Vergleich erfasst unter anderem Hex- und numerische RGB-/HSL-Werte.
+Kommentare und Bitmasken können ebenfalls Treffer erzeugen. Prüfe benannte,
+berechnete und dezimale Farbwerte sowie Verschiebungen innerhalb einer Datei
+zusätzlich beim Review. Die Vergleichsliste belegt allein keine korrekte
+Rollenzuordnung. Für die Einbindung gilt [CI.md](CI.md#visu-toolkit).
+
 ## Designer-Farbkarten und Lokalisierung
 
 Bei neuen oder überarbeiteten Farbdesignern gelten die Vorgaben aus

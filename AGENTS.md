@@ -28,6 +28,10 @@ Bestehendes Verhalten und vorhandene Konventionen haben Vorrang vor Vermutungen.
   Feldnamen wie der Designer; technische Namen sind nur Ergänzungen. Dies gilt
   für alle Module und Libraries; Details und Bestandsüberarbeitung stehen in
   [`standards/CONFIGURATION_FORM.md`](standards/CONFIGURATION_FORM.md#farbzuordnung-in-kachel--und-ipsview-designern).
+- Neue oder geänderte Kachel- und IPSView-Designer mit zentralen Gestaltungshelpern
+  beachten die [Regeln für das Visu Toolkit](standards/CONFIGURATION_FORM.md#visu-toolkit).
+  Für jede unterstützte Ausgabe sind die
+  [Designer- und Farbprüfungen](standards/TESTING.md#visu-toolkit) verbindlich.
 - Konfigurierte Quellvariablen werden gemäß
   [`standards/SOURCE_VARIABLE_IDENTITY.md`](standards/SOURCE_VARIABLE_IDENTITY.md)
   ausschließlich durch ihre Variablen-ID identifiziert; Namen und Pfade sind
